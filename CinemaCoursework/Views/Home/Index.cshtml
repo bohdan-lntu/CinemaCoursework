@@ -1,0 +1,22 @@
+﻿@model List<CinemaCoursework.Models.Movie>
+
+<h2 class="text-3xl font-bold mb-6 border-l-4 border-red-500 pl-4">Сьогодні в кіно</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    @foreach (var movie in Model)
+    {
+        <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="h-48 bg-slate-700 flex items-center justify-center">
+                <span class="text-4xl">🎬</span>
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-bold text-white mb-2">@movie.Title</h3>
+                <p class="text-slate-400 text-sm mb-4 line-clamp-2">@movie.Description</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-green-400 font-bold">@movie.BasePrice грн</span>
+                    <a href="/Home/Details/@movie.Id" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">Сеанси</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

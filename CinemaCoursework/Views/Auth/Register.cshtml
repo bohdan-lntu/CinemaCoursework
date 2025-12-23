@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Реєстрація";
+}
+
+<div class="flex justify-center items-center min-h-[70vh]">
+    <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-600"></div>
+
+        <h2 class="text-3xl font-bold text-center text-white mb-2">Створити акаунт</h2>
+        <p class="text-center text-slate-400 mb-6 text-sm">Приєднуйтесь до світу кіно</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="bg-red-900/50 border border-red-500 text-red-200 px-4 py-2 rounded mb-4 text-sm text-center">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form method="post" class="space-y-5">
+            <div>
+                <label class="block text-slate-400 text-sm mb-2">Придумайте логін</label>
+                <input type="text" name="username" required 
+                       class="w-full bg-slate-900 text-white border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition"
+                       placeholder="user123" />
+            </div>
+            
+            <div>
+                <label class="block text-slate-400 text-sm mb-2">Пароль</label>
+                <input type="password" name="password" required 
+                       class="w-full bg-slate-900 text-white border border-slate-600 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 transition"
+                       placeholder="••••••••" />
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-500 transition transform hover:scale-105 shadow-lg">
+                Зареєструватися
+            </button>
+        </form>
+
+        <div class="mt-6 text-center text-slate-500 text-sm">
+            Вже є акаунт? 
+            <a href="/Auth/Login" class="text-blue-400 hover:text-blue-300 font-semibold transition">Увійти</a>
+        </div>
+        
+        <div class="mt-4 text-center text-xs text-slate-600">
+            Для адмінки використовуйте логін <span class="font-mono text-yellow-500">admin</span>
+        </div>
+    </div>
+</div>
